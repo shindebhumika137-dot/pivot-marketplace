@@ -1,0 +1,28 @@
+type SellerReview = 
+ record {
+   comment: text;
+   rating: nat;
+   reviewer: text;
+ };
+type ListingId = nat;
+type Listing = 
+ record {
+   branch_tag: text;
+   condition_badge: text;
+   description: text;
+   id: ListingId;
+   image_url: text;
+   price: float64;
+   seller_name: text;
+   seller_reviews: vec SellerReview;
+   seller_verified: bool;
+   title: text;
+ };
+service : {
+  createListing: (title: text, image_url: text, price: float64, description:
+   text, branch_tag: text, condition_badge: text) -> (nat);
+  getListing: (id: nat) -> (opt Listing) query;
+  getListings: () -> (vec Listing) query;
+  getListingsByBranch: (branch: text) -> (vec Listing) query;
+  searchListings: (q: text) -> (vec Listing) query;
+}

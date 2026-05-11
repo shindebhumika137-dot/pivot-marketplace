@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: GeneralSans;
+    --font-body: GeneralSans;
+    --font-mono: GeistMono;
+    --radius: 0.625rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.2 0.02 270;
+    --card: 1.0 0 0;
+    --card-foreground: 0.2 0.02 270;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.2 0.02 270;
+
+    --primary: 0.32 0.15 270;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.89 0.04 70;
+    --secondary-foreground: 0.25 0.02 270;
+    --muted: 0.93 0.02 0;
+    --muted-foreground: 0.52 0.01 270;
+
+    --accent: 0.63 0.152 170;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.92 0.01 0;
+    --input: 0.96 0.01 0;
+    --ring: 0.63 0.152 170;
+
+    --chart-1: 0.63 0.152 170;
+    --chart-2: 0.55 0.18 22;
+    --chart-3: 0.65 0.12 120;
+    --chart-4: 0.72 0.09 90;
+    --chart-5: 0.78 0.06 40;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.2 0.02 270;
+    --sidebar-primary: 0.32 0.15 270;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.93 0.02 0;
+    --sidebar-accent-foreground: 0.25 0.02 270;
+    --sidebar-border: 0.92 0.01 0;
+    --sidebar-ring: 0.32 0.15 270;
+  }
+
+  .dark {
+    --background: 0.12 0.01 270;
+    --foreground: 0.95 0.01 0;
+    --card: 0.16 0.01 270;
+    --card-foreground: 0.95 0.01 0;
+    --popover: 0.22 0.01 270;
+    --popover-foreground: 0.95 0.01 0;
+
+    --primary: 0.85 0.08 270;
+    --primary-foreground: 0.12 0.01 270;
+
+    --secondary: 0.28 0.02 70;
+    --secondary-foreground: 0.88 0.02 270;
+    --muted: 0.25 0.01 270;
+    --muted-foreground: 0.6 0.02 270;
+
+    --accent: 0.66 0.16 170;
+    --accent-foreground: 0.12 0.01 270;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.12 0.01 270;
+
+    --border: 0.24 0.01 270;
+    --input: 0.28 0.01 270;
+    --ring: 0.66 0.16 170;
+
+    --chart-1: 0.66 0.16 170;
+    --chart-2: 0.65 0.19 22;
+    --chart-3: 0.7 0.14 120;
+    --chart-4: 0.77 0.1 90;
+    --chart-5: 0.82 0.08 40;
+
+    --sidebar: 0.16 0.01 270;
+    --sidebar-foreground: 0.95 0.01 0;
+    --sidebar-primary: 0.85 0.08 270;
+    --sidebar-primary-foreground: 0.12 0.01 270;
+    --sidebar-accent: 0.25 0.01 270;
+    --sidebar-accent-foreground: 0.88 0.02 270;
+    --sidebar-border: 0.24 0.01 270;
+    --sidebar-ring: 0.66 0.16 170;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: GeneralSans;
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: GeistMono;
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-card {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .badge-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    background: oklch(var(--accent));
+    color: oklch(var(--accent-foreground));
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+  }
+
+  .badge-condition {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 8px;
+    background: oklch(var(--muted));
+    color: oklch(var(--muted-foreground));
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .badge-sparkling {
+    background: oklch(0.92 0.06 70);
+    color: oklch(0.28 0.02 70);
+  }
+
+  .badge-wellloved {
+    background: oklch(0.88 0.08 40);
+    color: oklch(0.25 0.02 40);
+  }
+
+  .badge-battlescarred {
+    background: oklch(0.85 0.06 20);
+    color: oklch(0.3 0.02 20);
+  }
+
+  .grid-bento {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .grid-bento {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid-bento {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+// Version: 1.0.0
+type ListingId__411740840 = ListingId__58075594;
+type ListingId__58075594 = Nat;
+type Listing__586492564 =
+  {
+    branch_tag : Text;
+    condition_badge : Text;
+    description : Text;
+    id : ListingId__411740840;
+    image_url : Text;
+    price : Float;
+    seller_name : Text;
+    seller_reviews : [SellerReview__753748233];
+    seller_verified : Bool;
+    title : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type SellerReview__753748233 =
+  {comment : Text; rating : Nat; reviewer : Text};
+actor {
+  stable listings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Listing__586492564]];
+      var elementIndex : Nat__490723111
+    };
+  stable state : {var nextId : Nat}
+};

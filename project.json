@@ -1,0 +1,25 @@
+{
+  "overview": "Pivot is a verified student marketplace with a bento grid dashboard, real-time search and branch filtering (ENTC, AI&ML, CSE, IT), product detail pages with swipeable galleries and community tabs, and a quick-sell listing flow with photo upload simulation.",
+  "features": [
+    "Bento grid dashboard with 15+ mock product listings",
+    "Real-time search filtering across all products",
+    "Branch filter buttons (ENTC, AI&ML, CSE, IT) with distinct icons",
+    "Verified Student badges with teal accent styling",
+    "Quick Sell modal with photo upload and AI listing simulation",
+    "Product detail page with swipeable multi-image gallery",
+    "Conditional Safe Meeting Coordination section",
+    "Community tabs — Comments and Seller Reviews",
+    "Mobile-first responsive design",
+    "URL state persistence for filters and search"
+  ],
+  "category": "marketplace",
+  "tags": [
+    "marketplace",
+    "student",
+    "bento-grid",
+    "e-commerce",
+    "verified",
+    "mobile-first"
+  ],
+  "last_updated": "2026-05-11T16:14:54.517Z"
+}
